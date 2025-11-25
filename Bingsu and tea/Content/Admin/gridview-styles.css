@@ -1,0 +1,163 @@
+/* Gridview Styles */
+.webgrid-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.webgrid-table {
+    width: 100%;
+    font-size: 0.95em;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.webgrid-table th {
+    background-color: #2c3e50;
+    color: #fff;
+    font-weight: 600;
+    padding: 14px 12px;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 56px;
+    z-index: 10;
+}
+
+.webgrid-table th a {
+    color: white;
+    text-decoration: none;
+}
+
+.webgrid-table th a:hover {
+    opacity: 0.85;
+}
+
+.webgrid-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #ecf0f1;
+    color: #2f3640;
+    text-align: center;
+    word-wrap: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.col-stt { width: 8%; }
+.col-masp { width: 12%; }
+.col-tensp { 
+    width: 30%;
+    text-align: left;
+}
+.col-dongia { 
+    width: 15%;
+    text-align: right;
+    color: #e67e22;
+    font-weight: 500;
+}
+.col-loaisp { 
+    width: 20%;
+    text-align: left;
+}
+.col-actions { width: 15%; }
+
+.action-icons a:hover {
+    background-color: #d0d7de;
+    transform: scale(1.05);
+}
+
+.action-icons img {
+    width: 20px;
+    height: 20px;
+}
+
+.webgrid-footer {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 0 0 10px 10px;
+    text-align: center;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+.webgrid-footer a,
+.webgrid-footer span.current-page,
+.webgrid-footer strong {
+    display: inline-block;
+    padding: 8px 12px;
+    font-size: 0.95em;
+    line-height: 1.5;
+    color: #2c3e50;
+    background-color: #ffffff;
+    border: 1px solid #dfe6e9;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    margin: 0 2px;
+}
+
+.webgrid-footer a:hover {
+    background-color: #3498db;
+    color: #ffffff;
+    border-color: #2980b9;
+}
+
+.webgrid-footer span.current-page,
+.webgrid-footer strong {
+    background-color: #2c3e50;
+    color: #ffffff;
+    border-color: #2c3e50;
+    font-weight: bold;
+}
+
+.webgrid-alternating-row {
+    background-color: #f9f9f9;
+}
+/* Nâng cấp icon */
+.action-icons a {
+    color: #34495e;
+    background-color: #f4f6f8;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 16px;
+    transition: all 0.2s ease-in-out;
+}
+
+.action-icons a:hover {
+    background-color: #3498db;
+    color: #fff;
+    border-color: #2980b9;
+    transform: scale(1.1);
+}
+
+.action-icons i {
+    pointer-events: none;
+}
+
+/* Nhẹ nhàng hoá bảng */
+.webgrid-table td, .webgrid-table th {
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Gợi ý icon đẹp hơn trên thiết bị nhỏ */
+@media (max-width: 576px) {
+    .webgrid-table th, .webgrid-table td {
+        padding: 10px 6px;
+        font-size: 0.8em;
+    }
+    .action-icons a {
+        padding: 6px;
+        font-size: 14px;
+    }
+}

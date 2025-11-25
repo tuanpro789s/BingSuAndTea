@@ -1,0 +1,128 @@
+﻿/* --- Container chung --- */
+.details-container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* --- Tiêu đề chính --- */
+.product-title {
+    text-align: center;
+    font-size: 2.5em;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+/* --- Bố cục hình + thông tin --- */
+.product-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* --- Hình ảnh sản phẩm --- */
+.product-image {
+    flex: 1 1 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .product-image img {
+        max-width: 100%;
+        max-height: 350px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        border: 1px solid #dcdde1;
+    }
+
+.no-image-text {
+    color: #999;
+    font-style: italic;
+}
+
+/* --- Thông tin sản phẩm --- */
+.product-info {
+    flex: 1 1 55%;
+}
+
+    .product-info dl {
+        margin: 0;
+    }
+
+    .product-info dt {
+        font-weight: 600;
+        color: #34495e;
+        margin-bottom: 6px;
+        font-size: 1.05em;
+    }
+
+    .product-info dd {
+        margin-bottom: 18px;
+        color: #555e68;
+        font-size: 1.05em;
+        line-height: 1.6;
+        margin-left: 0;
+    }
+
+/* --- Nút hành động --- */
+.product-actions {
+    margin-top: 30px;
+    text-align: left;
+}
+
+    .product-actions .btn-edit,
+    .product-actions .btn-back {
+        display: inline-block;
+        padding: 12px 24px;
+        margin-right: 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 1em;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        color: white;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .product-actions .btn-edit {
+        background-color: #e67e22;
+    }
+
+        .product-actions .btn-edit:hover {
+            background-color: #d35400;
+            transform: translateY(-2px);
+        }
+
+    .product-actions .btn-back {
+        background-color: #7f8c8d;
+    }
+
+        .product-actions .btn-back:hover {
+            background-color: #606c6d;
+            transform: translateY(-2px);
+        }
+@media (max-width: 600px) {
+    .details-list.dl-horizontal dt,
+    .details-list.dl-horizontal dd {
+        float: none;
+        width: 100%;
+        margin-left: 0;
+        padding-left: 0;
+    }
+
+    .details-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .details-actions .btn-action {
+            width: 100%;
+            text-align: center;
+        }
+}

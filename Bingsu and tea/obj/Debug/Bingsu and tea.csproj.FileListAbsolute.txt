@@ -1,0 +1,166 @@
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\Tous_Les_Temps.dll.config
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\Tous_Les_Temps.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\Tous_Les_Temps.pdb
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\csc.exe
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\csc.exe.config
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\csc.rsp
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\csi.exe
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\csi.exe.config
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\csi.rsp
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.CodeAnalysis.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.CSharp.Core.targets
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.Managed.Core.targets
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.VisualBasic.Core.targets
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\Microsoft.Win32.Primitives.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.AppContext.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Collections.Immutable.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Console.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Diagnostics.StackTrace.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Globalization.Calendars.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.IO.Compression.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.IO.Compression.ZipFile.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.IO.FileSystem.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.IO.FileSystem.Primitives.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Net.Http.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Net.Sockets.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Reflection.Metadata.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Security.Cryptography.Encoding.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Security.Cryptography.Primitives.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Text.Encoding.CodePages.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Threading.Tasks.Extensions.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.ValueTuple.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Xml.ReaderWriter.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Xml.XmlDocument.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Xml.XPath.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\System.Xml.XPath.XDocument.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\vbc.exe
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\vbc.exe.config
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\vbc.rsp
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\VBCSCompiler.exe
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\roslyn\VBCSCompiler.exe.config
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\Antlr3.Runtime.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\EntityFramework.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\EntityFramework.SqlServer.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\Microsoft.Web.Infrastructure.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\Newtonsoft.Json.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.Helpers.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.Mvc.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.Optimization.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.Razor.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.WebPages.Deployment.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.WebPages.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.WebPages.Razor.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\WebGrease.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\EntityFramework.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\EntityFramework.SqlServer.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.Helpers.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.Mvc.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.Optimization.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.Razor.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.WebPages.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.WebPages.Deployment.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\System.Web.WebPages.Razor.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\Newtonsoft.Json.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\Antlr3.Runtime.pdb
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\obj\Debug\Bingsu and tea.csproj.AssemblyReference.cache
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\obj\Debug\Bingsu and tea.csproj.CoreCompileInputs.cache
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\obj\Debug\Bingsu and tea.csproj.CopyComplete
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\obj\Debug\Tous_Les_Temps.dll
+C:\Users\tuan\Desktop\Tous_Les_Temps\Tous_Les_Temps\Tous_Les_Temps\obj\Debug\Tous_Les_Temps.pdb
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\Tous_Les_Temps.dll.config
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\Tous_Les_Temps.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\Tous_Les_Temps.pdb
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\csc.exe
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\csc.exe.config
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\csc.rsp
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\csi.exe
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\csi.exe.config
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\csi.rsp
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.CodeAnalysis.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.CSharp.Core.targets
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.Managed.Core.targets
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.VisualBasic.Core.targets
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\Microsoft.Win32.Primitives.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.AppContext.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Collections.Immutable.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Console.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Diagnostics.StackTrace.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Globalization.Calendars.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.IO.Compression.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.IO.Compression.ZipFile.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.IO.FileSystem.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.IO.FileSystem.Primitives.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Net.Http.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Net.Sockets.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Reflection.Metadata.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Security.Cryptography.Encoding.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Security.Cryptography.Primitives.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Text.Encoding.CodePages.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Threading.Tasks.Extensions.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.ValueTuple.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Xml.ReaderWriter.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Xml.XmlDocument.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Xml.XPath.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\System.Xml.XPath.XDocument.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\vbc.exe
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\vbc.exe.config
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\vbc.rsp
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\VBCSCompiler.exe
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\roslyn\VBCSCompiler.exe.config
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\Antlr3.Runtime.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\EntityFramework.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\EntityFramework.SqlServer.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\Microsoft.Web.Infrastructure.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\Newtonsoft.Json.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.Helpers.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.Mvc.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.Optimization.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.Razor.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.WebPages.Deployment.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.WebPages.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.WebPages.Razor.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\WebGrease.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\EntityFramework.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\EntityFramework.SqlServer.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.Helpers.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.Mvc.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.Optimization.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.Razor.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.WebPages.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.WebPages.Deployment.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\System.Web.WebPages.Razor.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\Newtonsoft.Json.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\Antlr3.Runtime.pdb
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\obj\Debug\Bingsu and tea.csproj.AssemblyReference.cache
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\obj\Debug\Bingsu and tea.csproj.CoreCompileInputs.cache
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\obj\Debug\Bingsu and tea.csproj.CopyComplete
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\obj\Debug\Tous_Les_Temps.dll
+C:\Users\tuan\source\repos\Bingsu and tea\Bingsu and tea\obj\Debug\Tous_Les_Temps.pdb

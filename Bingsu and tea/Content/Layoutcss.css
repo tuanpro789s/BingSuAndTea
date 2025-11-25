@@ -1,0 +1,37 @@
+﻿
+/* ======= Responsive Mobile Menu ======= */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background-color: white;
+        padding: 1rem;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+
+    .search-bar input {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+
+    .search-bar button {
+        padding: 6px 12px;
+    }
+
+    .header-icons {
+        margin-top: 1rem;
+    }
+}
+
+/* Responsive cho mobile */
+@media (max-width: 992px) {
+    .d-lg-flex {
+        display: none !important;
+    }
+
+    .navbar-brand {
+        margin: 0 auto;
+    }
+}

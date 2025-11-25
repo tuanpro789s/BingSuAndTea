@@ -1,0 +1,73 @@
+﻿@model mrp.Models.SanPham
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="row g-0">
+            <div class="col-md-5 p-4 d-flex justify-content-center align-items-center border-end" style="min-height: 400px;">
+                <img src="~/Image/Products/@Model.Anh" class="img-fluid rounded-4 border" alt="@Model.TenSP" style="max-height: 400px; object-fit: contain;" />
+            </div>
+
+            <div class="col-md-7 p-4 d-flex flex-column justify-content-center">
+                <h2 class="text-primary mb-3">@Model.TenSP</h2>
+                <h4 class="text-danger mb-4">Giá: @Model.DonGia.ToString("N0") đ</h4>
+
+                <p><strong>Loại sản phẩm:</strong> @Model.LoaiSanPham.TenLoai</p>
+                <p><strong>Mô tả:</strong><br />@Model.MoTa</p>
+
+                <form class="mt-4 d-flex align-items-center gap-3">
+                    <input type="hidden" id="maSP" value="@Model.MaSP" />
+                    <div class="input-group" style="max-width: 150px;">
+                        <span class="input-group-text">Số lượng</span>
+                        <input type="number" class="form-control" id="soLuong" value="1" min="1" />
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary" onclick="themVaoGio()">Thêm vào giỏ hàng</button>
+                </form>
+
+                <div class="mt-4">
+                    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-outline-secondary" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-success" class="alert alert-success mt-3 d-none" role="alert"></div>
+</div>
+
+<script>
+    function themVaoGio() {
+        var maSP = $('#maSP').val();
+        var soLuong = $('#soLuong').val();
+
+        if (parseInt(soLuong) <= 0 || isNaN(soLuong)) {
+            alert("Vui lòng nhập số lượng hợp lệ!");
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("ThemVaoGioHang", "GioHang")',
+            type: 'POST',
+            data: { id: maSP, soLuong: soLuong },
+            success: function (response) {
+                if (response.success) {
+                    $('#notification-success')
+                        .removeClass("d-none")
+                        .text(response.message)
+                        .fadeIn()
+                        .delay(1000)
+                        .fadeOut(function () {
+                            window.location.href = '@Url.Action("XemGioHang", "GioHang")';
+                        });
+                } else {
+                    alert(response.message || "Có lỗi xảy ra!");
+                }
+            },
+            error: function () {
+                alert("Lỗi khi thêm sản phẩm vào giỏ!");
+            }
+        });
+    }
+</script>

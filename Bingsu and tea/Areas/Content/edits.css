@@ -1,0 +1,125 @@
+﻿/* --- General Page Styles (Edit Page) --- */
+/* Sử dụng lại class .form-container của bạn */
+.form-container {
+    max-width: 800px; /* Giới hạn chiều rộng của form */
+    margin: 30px auto; /* Căn giữa form và thêm khoảng cách trên/dưới */
+    padding: 20px; /* Khoảng đệm xung quanh container */
+}
+
+/* Sử dụng lại class .product-title của bạn */
+.product-title {
+    text-align: center;
+    color: #2c3e50; /* Màu tiêu đề chính (giống Details) */
+    margin-bottom: 30px;
+    font-weight: 600;
+    font-size: 2em; /* Kích thước tiêu đề (giống Details) */
+}
+
+/* --- Form Card Styles (Edit Page) --- */
+/* Sử dụng lại class .form-content của bạn làm thẻ card */
+.form-content {
+    background-color: #ffffff;
+    padding: 35px 45px; /* Khoảng đệm bên trong card */
+    border-radius: 10px; /* Bo tròn góc (giống Details card) */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Đổ bóng (giống Details card) */
+}
+
+/* --- Form Element Styles (Edit Page) --- */
+/* Sử dụng class .form-group của bạn */
+.form-group {
+    margin-bottom: 25px; /* Tăng khoảng cách giữa các nhóm trường */
+}
+
+    /* Định kiểu cho các thẻ <label> bạn đã tự tạo */
+    .form-group label {
+        display: block; /* Đảm bảo label chiếm toàn bộ chiều rộng phía trên input */
+        font-weight: 500;
+        color: #34495e; /* Màu chữ label (giống Details card header/dt) */
+        margin-bottom: 8px; /* Khoảng cách giữa label và input */
+        font-size: 1.05em; /* Kích thước chữ label (giống Details dt) */
+    }
+
+/* Sử dụng class .form-control cho các input, textarea, select */
+.form-control {
+    width: 100%; /* Input chiếm toàn bộ chiều rộng của container cha */
+    border-radius: 6px; /* Bo tròn góc nhẹ */
+    border: 1px solid #ced4da; /* Viền mặc định */
+    padding: 12px 15px; /* Tăng padding bên trong input */
+    box-shadow: none; /* Bỏ shadow mặc định (nếu có) */
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    font-size: 1em; /* Kích thước chữ trong input */
+    line-height: 1.5;
+    background-color: #fff; /* Đảm bảo nền trắng */
+}
+
+    .form-control:focus {
+        border-color: #3498db; /* Màu viền khi focus (xanh dương - giống Create) */
+        box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25); /* Hiệu ứng glow */
+        outline: none;
+    }
+
+/* Điều chỉnh cho textarea nếu cần */
+textarea.form-control {
+    min-height: 120px; /* Chiều cao tối thiểu cho vùng mô tả */
+    resize: vertical; /* Cho phép thay đổi kích thước theo chiều dọc */
+}
+
+/* --- Validation Message Styles --- */
+/* Sử dụng class .text-danger của bạn */
+.text-danger {
+    font-size: 0.9em; /* Kích thước chữ cho thông báo lỗi */
+    margin-top: 6px; /* Khoảng cách trên cho thông báo lỗi */
+    display: block; /* Đảm bảo thông báo lỗi nằm trên một dòng riêng */
+    color: #e74c3c; /* Màu đỏ rõ ràng cho lỗi */
+}
+
+/* --- Form Actions (Buttons) Styles --- */
+/* Sử dụng class .form-actions của bạn */
+.form-actions {
+    margin-top: 35px; /* Khoảng cách trên */
+    padding-top: 25px; /* Khoảng đệm trên */
+    border-top: 1px solid #ecf0f1; /* Đường kẻ phân cách phía trên nút */
+    display: flex; /* Sử dụng flexbox để căn chỉnh nút */
+    gap: 15px; /* Khoảng cách giữa các nút */
+    flex-wrap: wrap; /* Cho phép nút xuống dòng trên màn hình nhỏ */
+    justify-content: flex-start; /* Căn các nút về bên trái (hoặc 'flex-end' cho bên phải) */
+}
+
+    /* Kiểu chung cho các nút trong .form-actions */
+    .form-actions .btn {
+        padding: 12px 28px; /* Padding cho nút */
+        font-size: 1em;
+        font-weight: 500;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.15s ease, transform 0.15s ease;
+        border: none; /* Bỏ viền mặc định */
+        cursor: pointer;
+    }
+
+        .form-actions .btn:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transform: translateY(-1px); /* Hiệu ứng nhấc lên khi hover */
+        }
+
+    /* Kiểu cho nút .btn-primary (Lưu thay đổi) */
+    .form-actions .btn-primary {
+        background-color: #3498db; /* Màu xanh dương (giống nút Create) */
+        color: white;
+    }
+
+        .form-actions .btn-primary:hover {
+            background-color: #2980b9; /* Xanh dương đậm hơn */
+            color: white;
+        }
+
+    /* Kiểu cho nút .btn-secondary (Quay lại) */
+    .form-actions .btn-secondary {
+        background-color: #7f8c8d; /* Màu xám (giống nút Back trên Details) */
+        color: white;
+    }
+
+        .form-actions .btn-secondary:hover {
+            background-color: #606c6d; /* Xám đậm hơn */
+            color: white;
+        }

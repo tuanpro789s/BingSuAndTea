@@ -1,0 +1,83 @@
+﻿<div class="container py-4">
+    <div id="productList" class="row gy-4">
+        @{
+            int index = 0;
+        }
+
+        @foreach (var product in Model)
+        {
+            var hiddenClass = index >= 8 ? "d-none" : ""; // Ẩn nếu sau sản phẩm thứ 8
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3 product-item @hiddenClass">
+                <div class="products">
+                    <!-- Hình ảnh sản phẩm -->
+                    <div class="product-image">
+                        <img src="~/Image/Products/@product.Anh" alt="@product.TenSP" class="img-fluid" />
+                        <div class="product-name text-center">
+                            <strong>@product.TenSP</strong>
+                        </div>
+                    </div>
+
+                    <!-- Chi tiết sản phẩm -->
+                    <div class="product-details mt-3">
+                        <div class="row">
+                            <div class="col-12 text-center price">
+                                <strong>@string.Format("{0:N0} VND", product.DonGia)</strong>
+                            </div>
+                        </div>
+
+                        <!-- Nút Chi tiết -->
+                        <div class="row align-items-center mt-3">
+                            <div class="col-12 d-flex">
+                                <a href="@Url.Action("Details", new { id = product.MaSP })" class="btn btn-custom flex-fill">
+                                    Chi tiết
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            index++;
+        }
+    </div>
+
+    <!-- Nút Xem thêm -->
+    <div class="text-center mt-4">
+        <button id="viewMoreBtn" class="btn btn-success">Xem thêm</button>
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+    .btn-custom {
+        background-color: #a0785a;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-custom:hover {
+            background-color: #8a654d;
+            color: #fff;
+        }
+</style>
+
+<!-- JavaScript hiển thị thêm sản phẩm -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const itemsPerPage = 8;
+        let currentCount = itemsPerPage;
+        const allItems = document.querySelectorAll(".product-item");
+
+        document.getElementById("viewMoreBtn").addEventListener("click", function () {
+            let shown = 0;
+            for (let i = currentCount; i < allItems.length && shown < itemsPerPage; i++) {
+                allItems[i].classList.remove("d-none");
+                shown++;
+            }
+            currentCount += shown;
+
+            if (currentCount >= allItems.length) {
+                this.style.display = "none";
+            }
+        });
+    });
+</script>

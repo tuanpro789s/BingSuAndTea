@@ -1,0 +1,184 @@
+﻿@model mrp.Models.SanPham
+
+@{
+    ViewBag.Title = "Thêm mới Sản phẩm"; // Đổi tiêu đề cho thân thiện hơn
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@* Thêm khối <style> này vào đầu file hoặc tốt nhất là đưa vào file CSS riêng *@
+<style>
+    /* --- General Page Styles --- */
+    .page-create-container {
+        max-width: 800px; /* Giới hạn chiều rộng của form */
+        margin: 20px auto; /* Căn giữa form */
+        padding: 20px;
+    }
+
+    .page-create-title {
+        text-align: center;
+        color: #2c3e50; /* Màu tiêu đề chính */
+        margin-bottom: 30px;
+        font-weight: 600;
+        font-size: 2em;
+    }
+
+    /* --- Form Container Styles --- */
+    .create-form-card {
+        background-color: #ffffff;
+        padding: 30px 40px;
+        border-radius: 8px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+        .create-form-card h4 {
+            color: #34495e;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 1.4em;
+            font-weight: 500;
+        }
+
+    /* --- Form Element Styles --- */
+    .form-horizontal .form-group {
+        margin-bottom: 20px; /* Tăng khoảng cách giữa các group */
+    }
+
+    .form-horizontal .control-label {
+        font-weight: 500; /* Độ đậm vừa phải cho label */
+        color: #485769; /* Màu chữ label */
+        /* Bootstrap form-horizontal mặc định text-align: right cho label, giữ nguyên để label gần input */
+    }
+
+    .form-control {
+        border-radius: 5px; /* Bo góc nhẹ cho input */
+        border: 1px solid #ced4da; /* Viền mặc định */
+        padding: 10px 15px; /* Tăng padding bên trong input */
+        box-shadow: none; /* Bỏ shadow mặc định (nếu có) */
+        transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        height: auto; /* Để chiều cao tự động theo padding */
+    }
+
+        .form-control:focus {
+            border-color: #3498db; /* Màu viền khi focus (xanh dương) */
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25); /* Hiệu ứng glow nhẹ */
+            outline: none;
+        }
+
+    /* --- Validation Message Styles --- */
+    .text-danger {
+        font-size: 0.9em; /* Kích thước chữ cho thông báo lỗi */
+        margin-top: 6px; /* Khoảng cách trên cho thông báo lỗi */
+    }
+
+    /* --- Button Styles --- */
+    .btn-submit-create {
+        background-color: #3498db; /* Màu nền nút (xanh dương) */
+        color: white;
+        padding: 12px 30px; /* Tăng padding cho nút */
+        border: none;
+        border-radius: 5px;
+        font-size: 1em;
+        font-weight: 500;
+        transition: background-color 0.2s ease;
+        min-width: 120px; /* Chiều rộng tối thiểu */
+    }
+
+        .btn-submit-create:hover {
+            background-color: #2980b9; /* Màu nền khi hover (xanh dương đậm hơn) */
+            color: white;
+        }
+
+    /* --- "Back to List" Link Style --- */
+    .back-to-list-container {
+        margin-top: 30px;
+        text-align: center; /* Căn giữa link "Back to List" */
+    }
+
+    .back-to-list-link {
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1em;
+        padding: 8px 15px;
+        border-radius: 5px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+        .back-to-list-link:hover {
+            background-color: #ecf0f1; /* Nền xám rất nhạt khi hover */
+            color: #2980b9;
+            text-decoration: none;
+        }
+</style>
+
+<div class="page-create-container">
+    <h2 class="page-create-title">@ViewBag.Title</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal create-form-card">
+            <h4>Thông tin Sản phẩm</h4>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.TenSP, htmlAttributes: new { @class = "control-label col-md-3" }) @*Thay đổi col-md-2 thành col-md-3 nếu muốn label rộng hơn*@
+                <div class="col-md-9">
+                    @*Tương ứng thay đổi col-md-10 thành col-md-9*@
+                    @Html.EditorFor(model => model.TenSP, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.TenSP, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.DonGia, htmlAttributes: new { @class = "control-label col-md-3" })
+                <div class="col-md-9">
+                    @Html.EditorFor(model => model.DonGia, new { htmlAttributes = new { @class = "form-control", type = "number", step = "any" } }) @*Thêm type="number" cho đơn giá*@
+                    @Html.ValidationMessageFor(model => model.DonGia, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Anh, htmlAttributes: new { @class = "control-label col-md-3" })
+                <div class="col-md-9">
+                    @Html.EditorFor(model => model.Anh, new { htmlAttributes = new { @class = "form-control" } })
+                    @* Nếu bạn muốn upload file ảnh, bạn cần dùng:
+                        <input type="file" name="ImageFile" id="ImageFile" class="form-control" />
+                        Và cập nhật controller để xử lý file.
+                    *@
+                    @Html.ValidationMessageFor(model => model.Anh, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.MoTa, htmlAttributes: new { @class = "control-label col-md-3" })
+                <div class="col-md-9">
+                    @Html.TextAreaFor(model => model.MoTa, new { @class = "form-control", rows = 4 }) @*Sử dụng TextAreaFor cho Mô tả*@
+                    @Html.ValidationMessageFor(model => model.MoTa, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.MaLoai, "Loại Sản phẩm", htmlAttributes: new { @class = "control-label col-md-3" })
+                <div class="col-md-9">
+                    @Html.DropDownList("MaLoai", null, "-- Chọn loại sản phẩm --", htmlAttributes: new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.MaLoai, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-3 col-md-9">
+                    @*Điều chỉnh offset nếu bạn thay đổi col-md cho label*@
+                    <input type="submit" value="Thêm mới" class="btn btn-submit-create" />
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="back-to-list-container">
+        @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "back-to-list-link" })
+    </div>
+</div>

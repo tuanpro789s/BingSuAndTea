@@ -1,0 +1,209 @@
+﻿@model mrp.Models.TaiKhoan
+
+@{
+    ViewBag.Title = "Chi tiết Tài khoản: " + (Model.HoTen ?? Model.Email);
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@* CSS styles (giữ nguyên như trước hoặc trong file CSS của bạn) *@
+<style>
+    /* --- General Page Styles --- */
+    .details-page-container {
+        max-width: 850px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .page-details-title {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 30px;
+        font-weight: 600;
+        font-size: 2.2em;
+    }
+    /* --- Details Card Styles --- */
+    .details-card {
+        background-color: #ffffff;
+        padding: 35px 45px;
+        border-radius: 10px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        /* margin-bottom: 30px; /* Sẽ bỏ margin-bottom ở đây nếu nút nằm trong card */
+    }
+
+    .details-card-header {
+        color: #34495e;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #ecf0f1;
+        font-size: 1.6em;
+        font-weight: 500;
+    }
+    /* --- Definition List Styles --- */
+    .details-list.dl-horizontal dt {
+        font-weight: 600;
+        color: #2c3e50;
+        width: 30%;
+        padding-right: 15px;
+        margin-bottom: 18px;
+        font-size: 1.05em;
+        text-align: left;
+        float: left;
+        clear: left;
+    }
+
+    .details-list.dl-horizontal dd {
+        margin-left: 32%;
+        margin-bottom: 18px;
+        color: #555e68;
+        font-size: 1.05em;
+        line-height: 1.7;
+        word-wrap: break-word;
+        padding-left: 10px;
+    }
+
+    .details-list.dl-horizontal:after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    .details-card hr {
+        display: none;
+    }
+    /* --- Avatar/Image Styles --- */
+    .details-avatar-image {
+        max-width: 150px;
+        max-height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #dfe6e9;
+        margin-top: 5px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.07);
+    }
+
+    .no-image-text {
+        color: #7f8c8d;
+        font-style: italic;
+    }
+
+    /* --- Action Links/Buttons Styles --- */
+    /* CSS cho .details-actions sẽ được cập nhật ở dưới */
+    .details-actions {
+        margin-top: 30px; /* Khoảng cách từ nội dung cuối cùng trong card đến các nút */
+        padding-top: 25px; /* Khoảng đệm phía trên nút, nếu có border-top */
+        border-top: 1px solid #ecf0f1; /* Đường kẻ phân cách bên trong card */
+        display: flex; /* KÍCH HOẠT FLEXBOX */
+        justify-content: flex-start; /* Căn các nút về bên trái. Thay đổi thành 'flex-end' để căn phải, 'center' để căn giữa */
+        gap: 15px; /* Khoảng cách giữa các nút (thay cho margin-right) */
+        align-items: center; /* Căn các nút thẳng hàng theo chiều dọc */
+    }
+
+        .details-actions .btn-action {
+            text-decoration: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            /* margin-right: 15px; /* Bỏ margin-right vì đã dùng 'gap' */
+            font-size: 1em;
+            font-weight: 500;
+            transition: background-color 0.2s ease, box-shadow 0.15s ease, transform 0.15s ease;
+            display: inline-block;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border: none;
+        }
+
+            .details-actions .btn-action:hover {
+                box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+                transform: translateY(-2px);
+            }
+
+    .btn-edit-item {
+        background-color: #e67e22;
+    }
+
+        .btn-edit-item:hover {
+            background-color: #d35400;
+            color: white;
+        }
+
+    .btn-back-item-list {
+        background-color: #7f8c8d;
+    }
+
+        .btn-back-item-list:hover {
+            background-color: #606c6d;
+            color: white;
+        }
+
+    .details-actions {
+        margin-top: 30px; /* Khoảng cách từ nội dung cuối cùng trong card đến các nút */
+        padding-top: 25px; /* Khoảng đệm phía trên nút, nếu có border-top */
+        border-top: 1px solid #ecf0f1; /* Đường kẻ phân cách bên trong card */
+        display: flex; /* KÍCH HOẠT FLEXBOX */
+        justify-content: flex-start; /* Căn các nút về bên trái. Các giá trị khác: 'flex-end' (phải), 'center' (giữa) */
+        gap: 15px; /* Khoảng cách giữa các nút (thay thế cho margin-right trên từng nút) */
+        align-items: center; /* Căn các nút thẳng hàng theo chiều dọc, hữu ích nếu chiều cao nút khác nhau */
+    }
+
+        .details-actions .btn-action {
+            /* ... các thuộc tính khác của btn-action giữ nguyên ... */
+            /* margin-right: 15px; /* Thuộc tính này có thể bỏ đi nếu đã dùng 'gap' ở trên */
+        }
+    /* Bỏ class .details-actions .btn-action:last-child { margin-right: 0; } nếu có */
+
+</style>
+
+<div class="details-page-container">
+    <h2 class="page-details-title">@ViewBag.Title</h2>
+
+    <div class="details-card">
+        @* Card chính *@
+        <h4 class="details-card-header">Thông tin chi tiết Tài khoản</h4>
+
+        <dl class="dl-horizontal details-list">
+            <dt>
+                @Html.DisplayNameFor(model => model.Email)
+            </dt>
+            <dd>
+                @Html.DisplayFor(model => model.Email)
+            </dd>
+
+            @* Mật khẩu không hiển thị *@
+
+            <dt>
+                @Html.DisplayNameFor(model => model.HoTen)
+            </dt>
+            <dd>
+                @Html.DisplayFor(model => model.HoTen)
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.Anh)
+            </dt>
+            <dd>
+                @if (!string.IsNullOrEmpty(Model.Anh))
+                {
+                    <img src="@Url.Content("~/Image/Avatar/" + Model.Anh)" alt="Ảnh đại diện của @Model.HoTen" class="details-avatar-image" />
+                }
+                else
+                {
+                    <span class="no-image-text">(Không có ảnh đại diện)</span>
+                }
+            </dd>
+
+            <dt>
+                @Html.DisplayNameFor(model => model.PhanQuyen.TenPQ)
+            </dt>
+            <dd>
+                @Html.DisplayFor(model => model.PhanQuyen.TenPQ)
+            </dd>
+        </dl>
+
+        @* CÁC NÚT HÀNH ĐỘNG ĐƯỢC DI CHUYỂN VÀO TRONG CARD *@
+        <div class="details-actions">
+            @Html.ActionLink("Chỉnh sửa", "Edit", new { id = Model.MaTK }, new { @class = "btn-action btn-edit-item" })
+            @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn-action btn-back-item-list" })
+        </div>
+    </div> @* Kết thúc .details-card *@
+
+</div> @* Kết thúc .details-page-container *@

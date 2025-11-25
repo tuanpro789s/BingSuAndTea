@@ -1,0 +1,243 @@
+﻿@model IEnumerable<mrp.Models.LoaiSanPham>
+
+@{
+    ViewBag.Title = "Thực đơn MrP Bingsu and Tea";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var loaiDangChon = ViewBag.MaLoaiDangChon as int? ?? 0;
+    var sanPhamTheoLoai = ViewBag.SanPhamTheoLoai as List<mrp.Models.SanPham>;
+}
+
+<style>
+
+    .menu-tabs {
+        border: 1px solid #e0e0e0;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: #faf8f4;
+    }
+
+
+
+    .tab-item {
+        padding: 8px 16px;
+        border-radius: 6px;
+        background-color: transparent;
+        text-decoration: none;
+        color: #555;
+        font-weight: 500;
+        transition: 0.2s ease-in-out;
+    }
+
+
+
+        .tab-item:hover {
+            background-color: #e7d4bd;
+            color: #000;
+        }
+
+
+
+        .tab-item.active {
+            background-color: #d6b48c;
+            color: white;
+            font-weight: bold;
+        }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Tạo lưới sản phẩm responsive */
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .product-item {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        text-align: center;
+    }
+
+        .product-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .product-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .product-item p {
+            color: #777;
+        }
+
+    .btn-detail {
+        display: inline-block;
+        padding: 8px 15px;
+        border: 1px solid #a0785a;
+        color: #a0785a;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+        .btn-detail:hover {
+            background-color: #a0785a;
+            color: white;
+        }
+
+    .breadcrumb-area {
+        padding-top: 100px; /* Giảm khoảng cách trên */
+        padding-bottom: 100px; /* Giảm khoảng cách dưới */
+        background-image: url('/Asset/breadcrumb-bg-1.jpg'); /* Đảm bảo đường dẫn ảnh đúng */
+        background-size: cover; /* Đảm bảo ảnh phủ toàn bộ khu vực */
+        background-position: center center; /* Căn giữa ảnh */
+        position: relative; /* Để có thể định vị các phần tử con */
+        overflow: hidden; /* Ẩn các phần tử shape tràn ra ngoài */
+    }
+
+        .breadcrumb-area::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Lớp phủ tối màu để chữ nổi bật */
+        }
+
+    .shape {
+        position: absolute;
+        z-index: 1; /* Đảm bảo nằm trên lớp phủ nhưng dưới chữ */
+    }
+
+    .page-title {
+        color: #fff; /* Chữ màu trắng để tương phản với nền tối */
+        font-size: 36px; /* Điều chỉnh kích thước chữ nếu cần */
+        font-weight: bold; /* Chữ đậm */
+        margin-bottom: 15px; /* Khoảng cách dưới tiêu đề */
+        position: relative; /* Đảm bảo nằm trên lớp phủ */
+        z-index: 2;
+    }
+
+    .cafena-breadcrumb {
+        position: relative; /* Đảm bảo nằm trên lớp phủ */
+        z-index: 2;
+    }
+
+        .cafena-breadcrumb ul {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+    .cafenabcrumb-item {
+        color: #ddd; /* Màu chữ breadcrumb nhạt hơn */
+        font-size: 14px;
+    }
+
+        .cafenabcrumb-item a {
+            color: #fff; /* Màu chữ link breadcrumb */
+            text-decoration: none;
+        }
+
+        .cafenabcrumb-item span {
+            color: #ddd;
+        }
+
+        .cafenabcrumb-item + .cafenabcrumb-item::before {
+            content: "/";
+            color: #ddd;
+            margin: 0 10px;
+        }
+</style>
+
+<section class="breadcrumb-area pt-140 pb-140 bg_img"
+         data-overlay="dark"
+         data-opacity="5">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12 text-center">
+                <h2 class="page-title">Sản phẩm của MrP Bingsu and Tea</h2>
+                <div class="cafena-breadcrumb breadcrumbs">
+                    <ul class="list-unstyled d-flex align-items-center justify-content-center">
+                        <li class="cafenabcrumb-item duxinbcrumb-begin">
+                            @Html.ActionLink("Trang chủ", "Index", "Home", new { area = "" }, new { @class = "nav-link" })
+                        </li>
+                        <li class="cafenabcrumb-item duxinbcrumb-end">
+                            <span>Thực đơn</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<h2 class="text-center font-weight-bold mb-4 mt-4" style="font-size: 2.5rem;">
+    THỰC ĐƠN PHỔ BIẾN CỦA MrP Bingsu and Tea
+</h2>
+
+@if (Model != null && Model.Any())
+{
+    <div class="menu-tabs d-flex flex-wrap justify-content-center mb-4" style="gap: 10px;">
+        <a href="@Url.Action("TatCaSanPham", "LoaiSanPhams")"
+           class="tab-item @(loaiDangChon == 0 ? "active" : "")">TẤT CẢ</a>
+
+        @foreach (var loai in Model)
+        {
+            <a href="@Url.Action("SanPhamTheoLoai", "LoaiSanPhams", new { id = loai.MaLoai })"
+               class="tab-item @(loai.MaLoai == loaiDangChon ? "active" : "")">
+                @loai.TenLoai.ToUpper()
+            </a>
+        }
+    </div>
+}
+else
+{
+    <div class="text-center text-danger">
+        Không có loại sản phẩm nào để hiển thị!
+    </div>
+}
+
+@if (sanPhamTheoLoai != null && sanPhamTheoLoai.Any())
+{
+    <div class="product-grid">
+        @foreach (var sanPham in sanPhamTheoLoai)
+        {
+            <div class="product-item">
+                @if (!string.IsNullOrEmpty(sanPham.Anh))
+                {
+                    <img src="~/Image/Products/@sanPham.Anh" alt="@sanPham.TenSP" />
+                }
+                <h3>@sanPham.TenSP</h3>
+                <p>Giá: @string.Format("{0:N0} VND", sanPham.DonGia)</p>
+                <div class="row align-items-center mt-3">
+                    <div class="actions">
+                        @Html.ActionLink("Chi tiết", "Details", "SanPhams",new { id = sanPham.MaSP }, new { @class = "btn-detail" })
+                    </div>
+                </div>
+            </div>
+
+        }
+    </div>
+}
+else
+{
+    <div class="text-center mt-3">
+        @if (loaiDangChon != 0)
+        {
+            <p class="text-info">Không có sản phẩm nào thuộc loại này.</p>
+        }
+        else
+        {
+            <p class="text-info">Không có sản phẩm nào để hiển thị.</p>
+        }
+    </div>
+}

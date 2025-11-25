@@ -1,0 +1,187 @@
+﻿@model mrp.Models.SanPham
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+<div class="modal-dialog modal-lg" style="max-width: 960px; margin: 5% auto; border-radius: 12px; overflow: hidden;">
+    <div class="modal-content shadow" style="border-radius: 12px;">
+        <div class="modal-body p-4 d-flex flex-column">
+            <button type="button" class="btn-close ms-auto mb-3" aria-label="Close" onclick="history.back();"></button>
+            <div class="row">
+                <!-- Hình ảnh -->
+                <div class="col-md-6 text-center mb-3">
+                    <img src="~/Image/Products/@Model.Anh" alt="@Model.TenSP"
+                         class="img-fluid rounded" style="max-height: 360px; object-fit: cover;" />
+                </div>
+
+                <!-- Thông tin sản phẩm -->
+                <div class="col-md-6">
+                    <div class="mb-2 text-warning" style="letter-spacing: 2px;">★★★★★</div>
+                    <h5 class="text-danger fw-semibold">@Model.DonGia.ToString("N0")₫</h5>
+                    <p class="text-muted">Trạng thái: <span class="text-success">Còn hàng</span></p>
+
+                    <!-- Form thêm vào giỏ hàng -->
+                    <form action="@Url.Action("ThemVaoGioHang", "GioHang")" method="post">
+                        <input type="hidden" name="maSP" value="@Model.MaSP" />
+                        <button type="submit" class="btn px-4 py-2" style="background-color: #d4a373; color: white;">
+                            MUA NGAY
+                        </button>
+                    </form>
+
+                    <p class="mt-4 text-muted" style="font-size: 0.95rem;">@Model.MoTa</p>
+                    <p class="text-muted" style="font-size: 0.9rem;"><strong>DANH MỤC:</strong> @Model.LoaiSanPham.TenLoai</p>
+                    <p class="text-danger fw-bold">Hân hạnh phục vụ quý khách!!!</p>
+                    <p class="text-danger fw-bold">-- MrP Bingsu and Tea --</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function themVaoGio() {
+        var maSP = $('#maSP').val();
+        var soLuong = $('#soLuong').val();
+
+        if (parseInt(soLuong) <= 0 || isNaN(soLuong)) {
+            alert("Vui lòng nhập số lượng hợp lệ!");
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("ThemVaoGioHang", "GioHang")',
+            type: 'POST',
+            data: { id: maSP, soLuong: soLuong },
+            success: function (response) {
+                if (response.success) {
+                    $('#notification-success')
+                        .removeClass("d-none")
+                        .text(response.message)
+                        .fadeIn()
+                        .delay(1000)
+                        .fadeOut(function () {
+                            window.location.href = '@Url.Action("XemGioHang", "GioHang")';
+                        });
+                } else {
+                    alert(response.message || "Có lỗi xảy ra!");
+                }
+            },
+            error: function () {
+                alert("Lỗi khi thêm sản phẩm vào giỏ!");
+            }
+        });
+    }
+
+
+        $(document).ready(function () {
+            // Cập nhật số lượng
+            $(".item-quantity").on("change", function () {
+                var maGH = $(this).data("id");
+                var soLuongMoi = $(this).val();
+                var row = $("#row-" + maGH);
+
+                if (parseInt(soLuongMoi) <= 0) {
+                     if(confirm("Bạn có chắc muốn xóa sản phẩm này? Số lượng bằng 0 sẽ xóa sản phẩm khỏi giỏ hàng.")) {
+                        // Thực hiện xóa nếu người dùng đồng ý
+                     } else {
+                        // Khôi phục giá trị cũ nếu có hoặc để người dùng tự sửa
+                        $(this).val(row.data('old-quantity')); // Cần lưu trữ giá trị cũ nếu muốn khôi phục
+                        return;
+                     }
+                }
+
+
+                $.ajax({
+                    url: '@Url.Action("CapNhatSoLuong", "GioHang")',
+                    type: 'POST',
+                    data: { maGH: maGH, soLuongMoi: soLuongMoi },
+                    success: function (response) {
+                        if (response.success) {
+                            row.find(".thanh-tien-item").text(response.itemTotal.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }));
+                            $("#cartTotal strong").text(response.cartTotal.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }));
+                            // Cập nhật số lượng hiển thị ở header (nếu có)
+                            $("#cartItemCount").text(response.cartItemCount); // Giả sử có <span id="cartItemCount"></span>
+                            alert(response.message);
+                            row.data('old-quantity', soLuongMoi); // Cập nhật giá trị cũ
+                        } else {
+                            alert(response.message);
+                            if(response.newQuantity) { // Nếu server trả về số lượng cũ do hết hàng
+                                $(".item-quantity[data-id='" + maGH + "']").val(response.newQuantity);
+                            }
+                            if (response.redirectToLogin) {
+                                window.location.href = '@Url.Action("DangNhap", "TaiKhoan")';
+                            }
+                        }
+                    },
+                    error: function () {
+                        alert("Lỗi khi cập nhật số lượng.");
+                    }
+                });
+            });
+
+            // Xóa sản phẩm
+            $(".remove-item").on("click", function () {
+                if (!confirm("Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?")) {
+                    return;
+                }
+                var maGH = $(this).data("id");
+                $.ajax({
+                    url: '@Url.Action("XoaSanPhamKhoiGio", "GioHang")',
+                    type: 'POST',
+                    data: { maGH: maGH },
+                    success: function (response) {
+                        if (response.success) {
+                            $("#row-" + maGH).remove();
+                            $("#cartTotal strong").text(response.cartTotal.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }));
+                            $("#cartItemCount").text(response.cartItemCount);
+                            alert(response.message);
+                            if (response.cartItemCount == 0) {
+                                $("#cartTable").replaceWith("<p>Giỏ hàng của bạn hiện đang trống. <a href='@Url.Action("Index", "Home")'>Tiếp tục mua sắm</a>.</p>");
+                                $(".text-right a.btn-primary").hide(); // Ẩn nút thanh toán
+                            }
+                        } else {
+                            alert(response.message);
+                            if (response.redirectToLogin) {
+                                window.location.href = '@Url.Action("DangNhap", "TaiKhoan")';
+                            }
+                        }
+                    },
+                    error: function () {
+                        alert("Lỗi khi xóa sản phẩm.");
+                    }
+                });
+            });
+
+            // (Tùy chọn) Xóa toàn bộ giỏ hàng
+            $("#clearCartBtn").on("click", function () {
+                if (!confirm("Bạn có chắc chắn muốn xóa toàn bộ sản phẩm khỏi giỏ hàng?")) {
+                    return;
+                }
+                 $.ajax({
+                    url: '@Url.Action("XoaToanBoGioHang", "GioHang")',
+                    type: 'POST',
+                    success: function (response) {
+                        if (response.success) {
+                            $("#cartTable").replaceWith("<p>Giỏ hàng của bạn hiện đang trống. <a href='@Url.Action("Index", "Home")'>Tiếp tục mua sắm</a>.</p>");
+                            $("#cartTotal strong").text(response.cartTotal.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }));
+                            $("#cartItemCount").text(response.cartItemCount);
+                            $(".text-right a.btn-primary").hide(); // Ẩn nút thanh toán
+                            alert(response.message);
+                        } else {
+                            alert(response.message);
+                            if (response.redirectToLogin) {
+                                window.location.href = '@Url.Action("DangNhap", "TaiKhoan")';
+                            }
+                        }
+                    },
+                    error: function () {
+                        alert("Lỗi khi xóa toàn bộ giỏ hàng.");
+                    }
+                });
+            });
+             // Lưu giá trị số lượng ban đầu để khôi phục nếu cập nhật thất bại do hết hàng
+            $(".item-quantity").each(function() {
+                $(this).parent().parent().data('old-quantity', $(this).val());
+            });
+        });
+</script>

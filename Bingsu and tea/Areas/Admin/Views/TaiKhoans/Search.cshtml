@@ -1,0 +1,201 @@
+﻿@model IEnumerable<mrp.Models.TaiKhoan>
+
+@{
+    ViewBag.Title = "Tìm kiếm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    var grid = new WebGrid(Model, canPage: true, defaultSort: "HoTen", rowsPerPage: 10);
+}
+
+<head>
+    <style type="text/css">
+
+        .btn-brown {
+            background-color: #a0785a;
+            color: #fff;
+            border: none;
+        }
+
+            .btn-brown:hover {
+                background-color: #8a654d;
+                color: #fff;
+            }
+
+        .grid-footer {
+            color: #000;
+            font: 17px Calibri;
+            text-align: center;
+            font-weight: bold;
+        }
+
+            .grid-footer a {
+                background-color: #ffffff;
+                color: blue;
+                box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+                padding: 1px 10px 2px 10px;
+            }
+
+                .grid-footer a:active, a:hover {
+                    color: #FFAD33;
+                    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+                }
+
+        .alternatingRowStyle {
+            background-color: aliceblue;
+        }
+
+        table .table1 {
+            text-align: left;
+            margin-left: 0px;
+            margin-right: 0px;
+            width: 800px;
+        }
+
+        .tr, .td {
+            text-align: left;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .form-row td {
+                flex: 1;
+            }
+
+        #suggestions {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto; /* Đặt danh sách gợi ý căn giữa */
+            position: absolute;
+            top: 100%; /* Đặt ngay bên dưới ô tìm kiếm */
+            left: 50%; /* Đưa phần tử đến chính giữa */
+            transform: translateX(-50%); /* Căn chỉnh giữa hoàn hảo */
+            width: 90%; /* Chiều rộng cụ thể của hộp gợi ý */
+            z-index: 1000;
+            background-color: white; /* Nền trắng */
+            color: black;
+            border: 1px solid #ddd;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Tạo bóng nhẹ */
+            border-radius: 5px; /* Góc bo tròn */
+        }
+
+            #suggestions li {
+                padding: 10px 15px; /* Thêm khoảng cách */
+                cursor: pointer; /* Con trỏ chuột dạng "tay" */
+                transition: background-color 0.2s ease-in-out; /* Hiệu ứng hover */
+            }
+
+                #suggestions li:hover {
+                    background-color: #eee; /* Đổi màu nền khi hover */
+                }
+    </style>
+</head>
+
+<body>
+    @using (Html.BeginForm("Search", "TaiKhoans", FormMethod.Get))
+    {
+        @Html.AntiForgeryToken()
+
+    <div class="container my-2">
+        <button class="btn btn-primary d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#searchFields">
+            Tìm kiếm
+        </button>
+
+        <section class="collapse d-md-block" id="searchFields">
+            <div class="row p-1 align-items-stretch">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="text-center d-block mb-2">Họ tên</label>
+                        <input type="text" placeholder="Nhập họ tên..." id="hoTen" name="hoTen"
+                               value="@ViewBag.hoTen" class="form-control" onkeyup="handleProductInput()" />
+                        <ul id="suggestions"></ul>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="text-center d-block mb-2">Email</label>
+                        <input type="text" placeholder="Nhập email..." id="email" name="email"
+                               value="@ViewBag.email" class="form-control" onkeyup="handleProductInput()" />
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="text-center d-block mb-2">Phân quyền</label>
+                        @Html.DropDownList("pq", null, "-- Chọn quyền --", new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="col-md-3 d-flex flex-column justify-content-end">
+                    <div class="search-buttons">
+                        <input type="submit" value="Tìm kiếm" class="btn btn-brown" />
+                        <input type="button" value="Nhập mới" class="btn btn-secondary"
+                               onclick="location.href='@Url.Action("Search", "TaiKhoans")'" />
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    }
+
+    <div id="productList">
+        @Html.Partial("SearchList", Model)
+    </div>
+
+    <script>
+        function handleProductInput() {
+            const keyword = $('#hoTen').val();
+            if (keyword.length >= 2) {
+                $.ajax({
+                    url: '@Url.Action("SearchProducts", "SanPhams", new { area = "Admin" })',
+                    type: 'GET',
+                    data: { keyword: keyword },
+                    success: function (data) {
+                        $('#suggestions').empty();
+                        if (data.length > 0) {
+                            data.slice(0, 6).forEach(item => {
+                                $('#suggestions').append(`<li onclick="selectProduct('${item.TenSP}')">${item.TenSP}</li>`);
+                            });
+                        } else {
+                            $('#suggestions').append('<li>Không tìm thấy sản phẩm</li>');
+                        }
+                    },
+                    error: function () {
+                        $('#suggestions').empty().append('<li>Đã xảy ra lỗi</li>');
+                    }
+                });
+            } else {
+                $('#suggestions').empty();
+            }
+            filterProducts();
+        }
+
+        function selectProduct(name) {
+            $('#hoTen').val(name);
+            $('#email').val(name);
+            $('#suggestions').empty();
+        }
+
+        function filterProducts() {
+            const hoTen = $('#hoTen').val();
+            const email = $('#email').val();
+            const pq = $('#pq').val();
+
+            $.ajax({
+                url: '@Url.Action("SearchList", "TaiKhoans", new { area = "Admin" })',
+                type: 'GET',
+                data: { hoTen: hoTen, email: email, pq: pq },
+                success: function (data) {
+                    $('#productList').html(data);
+                }
+            });
+        }
+    </script>
+</body>

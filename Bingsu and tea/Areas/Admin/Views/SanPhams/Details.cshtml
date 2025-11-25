@@ -1,0 +1,43 @@
+﻿@model mrp.Models.SanPham
+
+@{
+    ViewBag.Title = "Chi tiết Sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/Areas/Content/details.css">
+
+<div class="details-container">
+    <h2 class="product-title">Chi tiết sản phẩm: @Html.DisplayFor(model => model.TenSP)</h2>
+
+    <div class="product-content">
+        <div class="product-image">
+            @if (!string.IsNullOrEmpty(Model.Anh))
+            {
+                <img src="@Url.Content("~/Image/Products/" + Model.Anh)" alt="Ảnh sản phẩm @Model.TenSP" />
+            }
+            else
+            {
+                <p class="no-image-text">(Không có hình ảnh)</p>
+            }
+        </div>
+
+        <div class="product-info">
+            <dl>
+                <dt>Tên sản phẩm:</dt>
+                <dd>@Html.DisplayFor(model => model.TenSP)</dd>
+
+                <dt>Mô tả chi tiết:</dt>
+                <dd>@Html.Raw(Model.MoTa?.Replace("\n", "<br />"))</dd>
+
+                <dt>Phân loại:</dt>
+                <dd>@Html.DisplayFor(model => model.LoaiSanPham.TenLoai)</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="product-actions">
+        @Html.ActionLink("Chỉnh sửa", "Edit", new { id = Model.MaSP }, new { @class = "btn-edit" })
+        @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn-back" })
+    </div>
+</div>

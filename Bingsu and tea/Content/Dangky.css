@@ -1,0 +1,94 @@
+﻿body {
+    background: linear-gradient(135deg, #FFDEE9, #B5FFFC);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+}
+
+.register-container {
+    max-width: 450px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.6s ease;
+}
+
+.register-title {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+    color: #333;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    transition: all 0.3s ease-in-out;
+    font-size: 16px;
+    width: 100%;
+}
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+        outline: none;
+    }
+
+.text-danger {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.btn-register {
+    background: linear-gradient(to right, #3498db, #2980b9);
+    border: none;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+}
+
+    .btn-register:hover {
+        background: linear-gradient(to right, #2980b9, #2471a3);
+        cursor: pointer;
+    }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .register-container {
+        margin: 30px 15px;
+        padding: 25px;
+    }
+
+    .register-title {
+        font-size: 24px;
+    }
+}

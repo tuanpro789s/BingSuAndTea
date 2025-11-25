@@ -1,0 +1,229 @@
+﻿@model IEnumerable<mrp.Models.SanPham>
+
+@{
+    ViewBag.Title = "Tìm kiếm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    var grid = new WebGrid(Model, canPage: true, defaultSort: "TenSP", rowsPerPage: 10);
+}
+
+<head>
+    <style type="text/css">
+
+        .btn-brown {
+            background-color: #a0785a;
+            color: #fff;
+            border: none;
+        }
+
+            .btn-brown:hover {
+                background-color: #8a654d;
+                color: #fff;
+            }
+
+        .grid-footer {
+            color: #000;
+            font: 17px Calibri;
+            text-align: center;
+            font-weight: bold;
+        }
+
+            .grid-footer a {
+                background-color: #ffffff;
+                color: blue;
+                box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+                padding: 1px 10px 2px 10px;
+            }
+
+                .grid-footer a:active, a:hover {
+                    color: #FFAD33;
+                    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+                }
+
+        .alternatingRowStyle {
+            background-color: aliceblue;
+        }
+
+        table .table1 {
+            text-align: left;
+            margin-left: 0px;
+            margin-right: 0px;
+            width: 800px;
+        }
+
+        .tr, .td {
+            text-align: left;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .form-row td {
+                flex: 1;
+            }
+
+        #suggestions {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto; /* Đặt danh sách gợi ý căn giữa */
+            position: absolute;
+            top: 100%; /* Đặt ngay bên dưới ô tìm kiếm */
+            left: 50%; /* Đưa phần tử đến chính giữa */
+            transform: translateX(-50%); /* Căn chỉnh giữa hoàn hảo */
+            width: 90%; /* Chiều rộng cụ thể của hộp gợi ý */
+            z-index: 1000;
+            background-color: white; /* Nền trắng */
+            color: black;
+            border: 1px solid #ddd;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Tạo bóng nhẹ */
+            border-radius: 5px; /* Góc bo tròn */
+        }
+
+            #suggestions li {
+                padding: 10px 15px; /* Thêm khoảng cách */
+                cursor: pointer; /* Con trỏ chuột dạng "tay" */
+                transition: background-color 0.2s ease-in-out; /* Hiệu ứng hover */
+            }
+
+                #suggestions li:hover {
+                    background-color: #eee; /* Đổi màu nền khi hover */
+                }
+    </style>
+</head>
+<body>
+    @using (Html.BeginForm("Index", "SanPhams", FormMethod.Get))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="container my-2">
+            <!-- Nút Tìm kiếm -->
+            <button class="btn btn-primary d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#searchFields" aria-expanded="false" aria-controls="searchFields">
+                Tìm kiếm
+            </button>
+
+            <!-- Khu vực tìm kiếm -->
+            <section class="collapse d-md-block" id="searchFields">
+                <div class="row p-1 align-items-center">
+                    <div class="col-md-3">
+                        <div class="d-flex flex-column">
+                            <label class="lb text-center mb-2">Tên sản phẩm</label>
+                            <input type="text" placeholder="Nhập tên sản phẩm..." id="tenSP" name="tenSP"
+                                   value="@ViewBag.tenSP" class="form-control" onkeyup="handleProductInput()" />
+                            <ul id="suggestions"></ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="d-flex flex-column">
+                            <label class="lb text-center mb-2">Giá thấp nhất</label>
+                            <input type="text" placeholder="Nhập giá tiền tối thiểu..." name="giaMin"
+                                   value="@ViewBag.giaMin" class="form-control" onchange="filterProducts()" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="d-flex flex-column">
+                            <label class="lb text-center mb-2">Giá cao nhất</label>
+                            <input type="text" placeholder="Nhập giá tiền tối đa..." name="giaMax"
+                                   value="@ViewBag.giaMax" class="form-control" onchange="filterProducts()" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="d-flex flex-column align-items-stretch justify-content-between gap-2">
+                            <div class="text-center mb-2">&nbsp;</div>
+                            <input type="submit" name="submit" value="Tìm kiếm" class="btn btns btn-brown" />
+                            <input type="button" name="Nhapmoi" value="Nhập mới"
+                                   onclick="location.href='@Url.Action("Index", "SanPhams")'"
+                                   class="btn btns btn-secondary" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    }
+
+
+    <div id="productList">
+        @Html.Partial("SearchList", Model)
+    </div>
+
+</body>
+
+<script>
+function handleProductInput() {
+    var keyword = $('#tenSP').val(); // Lấy từ khóa người dùng nhập vào
+
+    // Phần xử lý gợi ý sản phẩm
+    if (keyword.length >= 2) { // Chỉ tìm kiếm khi có ít nhất 2 ký tự
+        $.ajax({
+            url: '@Url.Action("SearchProducts", "SanPhams", new { area = "Admin" })',
+            type: 'GET',
+            data: { keyword: keyword },
+            success: function (data) {
+                // Hiển thị gợi ý
+                $('#suggestions').empty(); // Xóa danh sách gợi ý cũ
+                if (data.length > 0) {
+                    var limit = Math.min(data.length, 6); // Giới hạn số lượng gợi ý tối đa là 6
+                    for (var i = 0; i < limit; i++) {
+                        $('#suggestions').append('<li onclick="selectProduct(\'' + data[i].TenSP + '\')">' + data[i].TenSP + '</li>');
+                    }
+                } else {
+                    $('#suggestions').append('<li>Không tìm thấy sản phẩm</li>');
+                }
+            },
+            error: function () {
+                $('#suggestions').empty();
+                $('#suggestions').append('<li>Đã xảy ra lỗi</li>');
+            }
+        });
+    } else {
+        $('#suggestions').empty(); // Xóa gợi ý nếu từ khóa quá ngắn
+    }
+
+    // Phần xử lý lọc sản phẩm
+    filterProducts(); // Gọi hàm lọc sản phẩm
+    }
+
+    // Hàm xử lý khi người dùng chọn một gợi ý
+    function selectProduct(productName) {
+        $('#tenSP').val(productName); // Điền tên sản phẩm vào ô input
+        $('#suggestions').empty(); // Xóa danh sách gợi ý
+    }
+
+function filterProducts() {
+    // Lấy dữ liệu từ các ô nhập liệu
+    var tenSP = $('#tenSP').val();
+    var giaMin = $('input[name="giaMin"]').val();
+    var giaMax = $('input[name="giaMax"]').val();
+    var maHang = $('select[name="maHang"]').val();
+
+    console.log("Tên sản phẩm: " + tenSP);
+    console.log("Giá min: " + giaMin);
+    console.log("Giá max: " + giaMax);
+    console.log("Mã hãng: " + maHang);
+
+    $.ajax({
+        url: '@Url.Action("SearchList", "SanPhams", new { area = "Admin" })',
+        type: 'GET',
+        data: {
+            tenSP: tenSP,
+            giaMin: giaMin,
+            giaMax: giaMax,
+            maHang: maHang
+        },
+        success: function (data) {
+            // Cập nhật lại danh sách sản phẩm mà không cần reload trang
+            $('#productList').html(data);
+        }
+    });
+
+}
+</script>

@@ -1,0 +1,58 @@
+﻿@model IEnumerable<mrp.Models.GiaoHang>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.NgayGiao)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NgayNhan)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TrangThai)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DonHang.TrangThai)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TaiKhoan.Email)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.NgayGiao)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NgayNhan)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TrangThai)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DonHang.TrangThai)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TaiKhoan.Email)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.MaGHang }) |
+            @Html.ActionLink("Details", "Details", new { id=item.MaGHang }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.MaGHang })
+        </td>
+    </tr>
+}
+
+</table>
